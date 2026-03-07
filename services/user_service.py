@@ -17,7 +17,7 @@ def get_user(user_id: int):
                 return user
         return None
 
-def updateUser(user_id: int, name = str | None):
+def updateUser(user_id: int, name = str | None = None):
     user = get_user(user_id)
     if not user:
         return None
