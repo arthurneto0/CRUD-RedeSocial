@@ -1,6 +1,6 @@
 from services import user_service
 posts = []
-_next_id = 0
+_next_id = 1
 def createPost(post):
     global _next_id
     user = user_service.get_user(post.user_id)
@@ -8,6 +8,7 @@ def createPost(post):
         return None
     postInfo = post.model_dump()
     postInfo["id"] = _next_id
+    postInfo["user_email"] = user["email"]
     _next_id += 1
     posts.append(postInfo)
     return postInfo
@@ -28,3 +29,16 @@ def updatePost(id: int, postUpdate):
     updates = postUpdate.model_dump(exclude_unset=True)
     post.update(updates)
     return post
+
+def deletePost(id: int):
+    for i, post in enumerate(posts):
+        if post["id"] == id:
+            posts.pop(i)
+            return True
+    return False
+
+def delete_posts_by_user(id: int):
+    global posts
+    posts = [post for post in posts if post["user_id"] != id]
+    
+    

@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 
 class CreatePost(BaseModel):
     title: str
@@ -7,6 +7,7 @@ class CreatePost(BaseModel):
 
 class ResponsePost(CreatePost):
     id: int
+    user_email: EmailStr
 
 class UpdatePost(BaseModel):
     title: str | None = None

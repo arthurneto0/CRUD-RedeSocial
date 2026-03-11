@@ -1,3 +1,5 @@
+from services import post_service
+
 users = []
 user_id = 1
 def create_user(user):
@@ -17,7 +19,7 @@ def get_user(user_id: int):
                 return user
         return None
 
-def updateUser(user_id: int, name = str | None = None):
+def updateUser(user_id: int, name = str):
     user = get_user(user_id)
     if not user:
         return None
@@ -29,5 +31,6 @@ def deleteUser(user_id: int):
     for i, user in enumerate(users):
         if user["id"] == user_id:
             users.pop(i)
+            post_service.delete_posts_by_user(user_id)
             return True
     return False
